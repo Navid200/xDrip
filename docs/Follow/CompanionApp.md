@@ -28,7 +28,7 @@ If you're unable to grant access, you will see a note similar to this:
   
 In that case, follow [this guide](../RestrictedSettings.md) to give restricted access to xDrip.  Once complete, disable and re-enable Companion App Mode.  This time, you should be able to grant permission.  
   
-3- Ensure xDrip uses the same [unit of measurement](../Display/Units_HiLow.md) (mmol/L or mg/dL) as your companion app.  
+3- Ensure xDrip uses the same [unit of measurement](../Display/Units_HiLow.md) (mmol/L or mg/dL) as your companion app if you are still using an xDrip version older than 2026.12.05.  
 <br/>  
   
 ---  
