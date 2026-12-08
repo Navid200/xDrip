@@ -8,6 +8,7 @@ description: "Overview of xDrip features. Documentation and help for alarms, con
   
 ### [Settings](./Settings.md)
 ### [Alerts](./Alerts_page.md)
+### [Inter-app broadcast](./InterAppBroadcast.md)
 ### [Statistics](./Statistics.md)
 ### [Display](./Display/Display.md)
 ### [Follow](./How-to-follow.md)
