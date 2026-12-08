@@ -8,7 +8,7 @@ description: "Understand how xDrip works with other apps on the phone."
   
 #### **Broadcast to other apps**
 xDrip can broadcast to other apps on the same phone, such as AAPS.  
-To do this, enable:  'Settings > Inter-app settings > Broadcast locally'  
+To do this, enable:  `Settings > Inter-app settings > Broadcast locally`  
 The other options on the **Inter-app settings** page let you customize how xDrip broadcasts to other apps.  
 <br/>  
   
