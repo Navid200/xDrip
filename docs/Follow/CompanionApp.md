@@ -42,6 +42,8 @@ Please note that this feature may not work on all phones, Android versions, or c
   
 `Settings` &#8722;> `Less common settings` &#8722;> `Bluetooth Settings` &#8722;> `Companion Bluetooth`  
 ![CompanionBluetoothSetting](./images/CompanionBluetoothSetting.png)  
+
+For Dexcom, if you choose to enable this, remember to disable it whenever connecting to a new sensor with the Dexcom app.  Once the connection is established and you receive 2 consecutive readings, you can enable it again.  
 <br/>  
   
 ---  
