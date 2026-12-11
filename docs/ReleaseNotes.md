@@ -13,6 +13,7 @@ Major xDrip releases are listed below with brief descriptions. Tap on a release 
   
 | Release | Notes |  
 |---------|-------|  
+| [2026.12.11](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.11) | xDrip Sync TLS - Dex cal cleanup - new Libre 2 serial numbers |  
 | [2026.12.05](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.05) | Companion app glucose unit freedom - persistent notification last reading fix - Sibionics Companion companion |  
 | [2026.11.30](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.11.30) | Sinocare companion - Libre broadcast receiver workaround |  
 | [2026.11.25](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.11.25) | AndroidX - privacy and security - update page dates |  
