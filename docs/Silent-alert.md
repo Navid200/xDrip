@@ -9,12 +9,14 @@ description: "Learn how to troubleshoot xDrip to find out why an alert is silent
 Different factors could result in an xDrip alert not making any sound.  The following is a list of such combinations.  
 Some Android settings may not be located exactly as shown on all phone brands.  
   
-1- You have chosen the silent [volume profile](./Volume-profiles.md).  
+1- You have disabled alerts.   If alerts are disabled, you will see an option to re-enable them under `Snooze alert` in the main menu.  
   
-2- The phone is in `Do Not Disturb` mode, and Android is not set to exclude Alarms from do not disturb.  To remedy this, enable Android `Settings` &#8722;> `Sound` &#8722;> `Do Not Disturb` &#8722;> `Alarm & other interruptions` &#8722;> `Alarms`  
+2- You have chosen the silent [volume profile](./Volume-profiles.md).  
+  
+3- The phone is in `Do Not Disturb` mode, and Android is not set to exclude Alarms from do not disturb.  To remedy this, enable Android `Settings` &#8722;> `Sound` &#8722;> `Do Not Disturb` &#8722;> `Alarm & other interruptions` &#8722;> `Alarms`  
 ![ExcludeAlarms](./Alerts/images/ExcludeAlarms.png)  
   
-3- The phone is in `Do Not Disturb` mode and the `override silent mode` and `Force speaker` settings are not enabled for the alert.  
+4- The phone is in `Do Not Disturb` mode and the `override silent mode` and `Force speaker` settings are not enabled for the alert.  
 ![OverrideAndForce](./Alerts/images/OverrideAndForce.png)  
   
 <br/>  
