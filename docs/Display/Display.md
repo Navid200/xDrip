@@ -9,10 +9,10 @@ description: "Guide to configuring xDrip display options, including graphs, colo
 You can customize what xDrip shows.  
   
 #### [Units](./Units_HiLow.md)
-#### [Legend](../Legend.md)
 #### [Time range](../TimeButtons.md)
 #### [Glucose range](./GlucoseRange.md)
 #### [Sensor expiry](../Sensor-Expiry.md)
+#### [Persistent notification](./PersistentNotification.md)
 #### [Number icon in notification area](./NumIconNotifArea.md)
 #### [Disconnect the dots!](../Connect-the-dots.md)
 #### [Extra Status Line](../Extra-status-line.md)
@@ -21,6 +21,7 @@ You can customize what xDrip shows.
 #### [Lock screen](../Lock-screen.md)
 #### [Always-on Display](./AOD.md)
 #### [Trend Arrow](./TrendArrow.md)
+#### [Legend](../Legend.md)
 #### [Exclude a reading](./ExcludeReading.md)
 #### [Compressed graph](./CompressedScreen.md)
 #### [Show backfilled data](./ShowBackfilled.md)
