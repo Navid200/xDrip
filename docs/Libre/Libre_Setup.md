@@ -17,7 +17,7 @@ Set [Hardware Data Source](../HardwareDataSource.md) to `Libre Bluetooth`.
 The connection to the sensor is established by an NFC scan, not by a Bluetooth scan or pairing.  
 This is enabled in NFC settings of xDrip+. Make sure faster multiblock is turned off.  
 
-Libre 2/2+ needs OOP2 helper app for decoding.  Download it here: [link](https://drive.google.com/file/d/1106h2s12b3Ev9gKCTU2G75q8h9ChHjcz/view?usp=sharing).  
+Libre 2/2+ needs OOP2 helper app for decoding.  Download it here: [link](https://drive.google.com/file/d/11Qx_mamVsYcNHy5Kqxx1npuAFjF1rAK-/view?usp=sharing).  
   
 Running Librelink / Libre 2 app at the same time as xDrip+ is not supported.  
   
@@ -27,7 +27,7 @@ Setting "calibration" to OFF is recommended, at least initially.
   
 xDrip+, OOP2 and the System Bluetooth app all need to be unrestricted — allowed to run in background and excluded from Battery Management.  
   
-If you are using Libre 2+, you will need xDrip release [2025.09.26](https://github.com/NightscoutFoundation/xDrip/releases/tag/2025.09.26) or newer.  
+If you are using Libre 2+, you will need xDrip release [2026.12.11](https://github.com/NightscoutFoundation/xDrip/releases/tag/2025.09.26) or newer.  
 See: [How to Download & Install](../Installation_page.md)  
 <br/>  
   
