@@ -13,6 +13,7 @@ Major xDrip releases are listed below with brief descriptions. Tap on a release 
   
 | Release | Notes |  
 |---------|-------|  
+| [2026.12.22](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.22) | Alert collision crash fix - alert interruption fix - exclude warmup readings |  
 | [2026.12.18](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.18) | Large widget fix - Tasker MacroDroid fix - xDrip Sync updates - Libre Nightscout upload fix - automatic calibration cleanup |  
 | [2026.12.11](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.11) | xDrip Sync TLS - Dex cal cleanup - new Libre 2 serial numbers |  
 | [2026.12.05](https://github.com/NightscoutFoundation/xDrip/releases/tag/2026.12.05) | Companion app glucose unit freedom - persistent notification last reading fix - Sibionics Companion companion |  
