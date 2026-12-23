@@ -21,8 +21,8 @@ To access the alerts page, tap on the top left menu button from the main screen 
 | Forecast Lows | Media <sup>2</sup> | Can choose | Can enable |  
 | Sensor Expiry | Media <sup>2</sup> | No choice (not yet) | Cannot (not yet) |  
   
-1- Minimum 60%  
-2- Minimum 40%  
+1- Minimum 60%  - silent with `Silent` and `Vibrate only` profiles  
+2- Minimum 40%  - silent with `Silent` and `Vibrate only` profiles  
   
  The sensor expiry notification triggers 24 hours, 12 hours, 6 hours and 2 hours prior to expiry.  
  <br/>  
