@@ -14,12 +14,12 @@ To access the alerts page, tap on the top left menu button from the main screen 
 |  Alert |  Volume |  Sound file |  Override Silent Mode |  
 | :----: | :-----: | :---------: | :-------------------: |  
 | Glucose level | Volume profile | Can choose | Can enable |  
-| Calibration | Ring & notification | Can choose | Can enable |  
-| Missed Reading | Ring & notification | Can choose | Can enable | 
-| Other Alerts | Ring & notification | Can choose | Can enable |  
-| Persistent High | Ring & notification | Can choose | Can enable |  
-| Forecast Lows | Ring & notification | Can choose | Can enable |  
-| Sensor Expiry | Ring & notification | No choice | Cannot |  
+| Calibration | Media | Can choose | Can enable |  
+| Missed Reading | Media | Can choose | Can enable | 
+| Other Alerts | Media | Can choose | Can enable |  
+| Persistent High | Media | Can choose | Can enable |  
+| Forecast Lows | Media | Can choose | Can enable |  
+| Sensor Expiry | Media | No choice (not yet) | Cannot (not yet) |  
   
  The sensor expiry notification triggers 24 hours, 12 hours, 6 hours and 2 hours prior to expiry.  
  <br/>  
