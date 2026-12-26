@@ -13,6 +13,7 @@ import com.eveningoutpost.dexdrip.RobolectricTestWithConfig;
 import com.eveningoutpost.dexdrip.models.ActiveBgAlert;
 import com.eveningoutpost.dexdrip.models.AlertType;
 import com.eveningoutpost.dexdrip.models.JoH;
+import com.eveningoutpost.dexdrip.models.UserNotification;
 import com.eveningoutpost.dexdrip.xdrip;
 
 import org.junit.After;
@@ -40,12 +41,14 @@ public class AlertPlayerCoexistenceTest extends RobolectricTestWithConfig {
         xdrip.setContextAlways(RuntimeEnvironment.application);
         final AudioManager audioManager = (AudioManager) xdrip.getAppContext().getSystemService(Context.AUDIO_SERVICE);
         audioManager.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
+        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, 5, 0);
 
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(xdrip.getAppContext())
                 .edit()
                 .putString("bg_alert_profile", "High")
                 .commit();
 
+        UserNotification.DeleteNotificationByType("bg_missed_alerts");
         ShadowMediaPlayer.setCreateListener((player, shadow) -> createdPlayers.add(player));
         ShadowMediaPlayer.setMediaInfoProvider(dataSource -> new ShadowMediaPlayer.MediaInfo(5000, 0));
         AlertPlayer.activeTag = "";
@@ -54,6 +57,7 @@ public class AlertPlayerCoexistenceTest extends RobolectricTestWithConfig {
     @After
     public void tearDown() {
         AlertPlayer.getPlayer().stopAlert(xdrip.getAppContext(), true, false, true);
+        UserNotification.DeleteNotificationByType("bg_missed_alerts");
         ShadowMediaPlayer.resetStaticState();
         AlertPlayer.activeTag = "";
     }
@@ -219,6 +223,109 @@ public class AlertPlayerCoexistenceTest extends RobolectricTestWithConfig {
         assertWithMessage("activeTag remains bg_missed_alerts")
                 .that(AlertPlayer.activeTag)
                 .isEqualTo("bg_missed_alerts");
+    }
+
+    /** clearBgMissedAlert stops active bg_missed_alerts playback, cancels its notification, and preserves other active alerts. */
+    @Test
+    public void clearBgMissedAlertStopsMissedReadingSoundAndPreservesOtherAlerts() {
+        final Context ctx = xdrip.getAppContext();
+
+        // 1. Raise a missed reading alert
+        Notifications.bgMissedAlert(ctx);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+
+        final NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        final ShadowNotificationManager shadowNm = shadowOf(nm);
+        assertWithMessage("Missed reading notification posted")
+                .that(shadowNm.getNotification(Notifications.missedAlertNotificationId))
+                .isNotNull();
+        assertWithMessage("Missed reading UserNotification created")
+                .that(UserNotification.GetNotificationByType("bg_missed_alerts"))
+                .isNotNull();
+
+        final MediaPlayer missedPlayer = createdPlayers.get(createdPlayers.size() - 1);
+        assertWithMessage("Missed reading player is playing")
+                .that(missedPlayer.isPlaying())
+                .isTrue();
+
+        // 2. Clear missed reading alert
+        Notifications.clearBgMissedAlert(ctx);
+
+        assertWithMessage("Missed reading player is stopped")
+                .that(isMediaPlayerPlaying(missedPlayer))
+                .isFalse();
+        assertWithMessage("activeTag is cleared")
+                .that(AlertPlayer.activeTag)
+                .isEmpty();
+        assertWithMessage("Missed reading notification is canceled")
+                .that(shadowNm.getNotification(Notifications.missedAlertNotificationId))
+                .isNull();
+        assertWithMessage("Missed reading UserNotification is deleted")
+                .that(UserNotification.GetNotificationByType("bg_missed_alerts"))
+                .isNull();
+
+        // 3. Verify clearBgMissedAlert does NOT stop a different active alert
+        final AlertType highAlert = new AlertType();
+        highAlert.name = "High Test";
+        highAlert.above = true;
+        highAlert.uuid = "test-high-preserve-uuid";
+        highAlert.mp3_file = "default";
+        highAlert.force_speaker = true;
+        highAlert.override_silent_mode = true;
+        highAlert.vibrate = false;
+
+        AlertPlayer.getPlayer().startAlert(ctx, false, highAlert, "250", false);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+        final MediaPlayer highPlayer = createdPlayers.get(createdPlayers.size() - 1);
+
+        Notifications.clearBgMissedAlert(ctx);
+
+        assertWithMessage("High glucose alert continues playing when clearBgMissedAlert is called")
+                .that(highPlayer.isPlaying())
+                .isTrue();
+        assertWithMessage("activeTag remains high_glucose_level")
+                .that(AlertPlayer.activeTag)
+                .isEqualTo("high_glucose_level");
+    }
+
+    /** Clearing an obsolete missed reading alert upon a fresh reading allows a new low glucose alert to sound immediately. */
+    @Test
+    public void clearingMissedAlertAllowsNewLowGlucoseAlertToSoundImmediately() {
+        final Context ctx = xdrip.getAppContext();
+
+        // 1. Missed reading alert is actively playing
+        Notifications.bgMissedAlert(ctx);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+        final MediaPlayer missedPlayer = createdPlayers.get(createdPlayers.size() - 1);
+        assertWithMessage("Missed reading player is playing")
+                .that(missedPlayer.isPlaying())
+                .isTrue();
+
+        // 2. Fresh reading arrives -> missed alert is cleared before starting the new low alert
+        Notifications.clearBgMissedAlert(ctx);
+
+        final AlertType lowAlert = new AlertType();
+        lowAlert.name = "Low Test";
+        lowAlert.above = false;
+        lowAlert.uuid = "test-low-immediate-uuid";
+        lowAlert.mp3_file = "default";
+        lowAlert.force_speaker = true;
+        lowAlert.override_silent_mode = true;
+        lowAlert.vibrate = false;
+
+        AlertPlayer.getPlayer().startAlert(ctx, false, lowAlert, "65", false);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100));
+
+        final MediaPlayer lowPlayer = createdPlayers.get(createdPlayers.size() - 1);
+        assertWithMessage("Old missed reading player is stopped")
+                .that(isMediaPlayerPlaying(missedPlayer))
+                .isFalse();
+        assertWithMessage("New low glucose alert player starts immediately")
+                .that(lowPlayer.isPlaying())
+                .isTrue();
+        assertWithMessage("activeTag is now low_glucose_level")
+                .that(AlertPlayer.activeTag)
+                .isEqualTo("low_glucose_level");
     }
 
     private static boolean isMediaPlayerPlaying(final MediaPlayer mp) {

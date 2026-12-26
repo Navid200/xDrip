@@ -242,6 +242,14 @@ public class AlertPlayer {
         }
     }
 
+    // Stop audio/volume/focus only if the currently active alert matches the given tag.
+    public synchronized void stopAlertIfTagMatches(Context ctx, String tag) {
+        if (tag != null && tag.equals(activeTag)) {
+            Log.d(TAG, "stopAlertIfTagMatches: stopping active alert " + tag);
+            stopAlert(ctx, false, false, false);
+        }
+    }
+
     // only do something if an alert is active - only call from interactive
     public synchronized boolean OpportunisticSnooze() {
         if (JoH.ratelimit("opp-snooze-check", 3)) {

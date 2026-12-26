@@ -146,6 +146,10 @@ public class Notifications extends IntentService {
             }
 
             ReadPerfs(context);
+            final int bg_missed_minutes = Pref.getStringToInt("bg_missed_minutes", 30);
+            if (BgReading.getTimeSinceLastReading() < (bg_missed_minutes * Constants.MINUTE_IN_MS)) {
+                clearBgMissedAlert(context);
+            }
             unclearReading = notificationSetter(context);
             scheduleWakeup(context, unclearReading);
             context.startService(new Intent(context, MissedReadingService.class));
@@ -929,6 +933,15 @@ public class Notifications extends IntentService {
         final String type = "bg_missed_alerts";
         long otherAlertReraiseSec = MissedReadingService.getOtherAlertReraiseSec(context, type);
         OtherAlert(context, type, context.getString(R.string.bg_reading_missed) + "  (@" + JoH.hourMinuteString() + ")", missedAlertNotificationId, OTHER_ALERTS_CHANNEL, true, otherAlertReraiseSec);
+    }
+
+    public static void clearBgMissedAlert(Context context) {
+        NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (mNotifyMgr != null) {
+            mNotifyMgr.cancel(missedAlertNotificationId);
+        }
+        UserNotification.DeleteNotificationByType("bg_missed_alerts");
+        AlertPlayer.getPlayer().stopAlertIfTagMatches(context, "bg_missed_alerts");
     }
 
     public static void ob1SessionRestartRequested() {
