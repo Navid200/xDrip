@@ -143,7 +143,7 @@ public class MissedReadingService extends IntentService {
                 Notifications.bgMissedAlert(xdrip.getAppContext());
                 checkBackAfterSnoozeTime(xdrip.getAppContext(), now);
             } else {
-                if (BgReading.getTimeSinceLastReading() < (bg_missed_minutes * MINUTE_IN_MS)) {
+                if (BgReading.last_within_millis(bg_missed_minutes * MINUTE_IN_MS)) {
                     Notifications.clearBgMissedAlert(xdrip.getAppContext());
                 }
 

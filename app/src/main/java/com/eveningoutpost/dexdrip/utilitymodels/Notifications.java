@@ -147,7 +147,7 @@ public class Notifications extends IntentService {
 
             ReadPerfs(context);
             final int bg_missed_minutes = Pref.getStringToInt("bg_missed_minutes", 30);
-            if (BgReading.getTimeSinceLastReading() < (bg_missed_minutes * Constants.MINUTE_IN_MS)) {
+            if (BgReading.last_within_millis(bg_missed_minutes * Constants.MINUTE_IN_MS)) {
                 clearBgMissedAlert(context);
             }
             unclearReading = notificationSetter(context);
