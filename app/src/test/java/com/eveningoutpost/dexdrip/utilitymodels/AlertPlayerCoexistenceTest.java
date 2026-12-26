@@ -46,7 +46,13 @@ public class AlertPlayerCoexistenceTest extends RobolectricTestWithConfig {
         androidx.preference.PreferenceManager.getDefaultSharedPreferences(xdrip.getAppContext())
                 .edit()
                 .putString("bg_alert_profile", "High")
+                .putString("other_alerts_sound", "default")
+                .putString("bg_missed_alerts_sound", "default")
+                .putBoolean("other_alerts_override_silent", true)
+                .putBoolean("bg_missed_alerts_override_silent", true)
+                .putBoolean("no_alarms_during_calls", false)
                 .commit();
+        Pref.setBoolean("no_alarms_during_calls", false);
 
         UserNotification.DeleteNotificationByType("bg_missed_alerts");
         ShadowMediaPlayer.setCreateListener((player, shadow) -> createdPlayers.add(player));
